@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Attendance Marking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f3;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .submit-btn {
+            margin-top: 20px;
+            display: block;
+            width: 200px;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Mark Attendance - Class 10A</h2>
+
+<form id="attendanceForm">
+    <table>
+        <thead>
+            <tr>
+                <th>Roll No</th>
+                <th>Student Name</th>
+                <th>Present</th>
+                <th>Absent</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Example student rows -->
+            <tr>
+                <td>1</td>
+                <td>Alice Johnson</td>
+                <td><input type="radio" name="student1" value="Present" required></td>
+                <td><input type="radio" name="student1" value="Absent"></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Bob Smith</td>
+                <td><input type="radio" name="student2" value="Present" required></td>
+                <td><input type="radio" name="student2" value="Absent"></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Charlie Brown</td>
+                <td><input type="radio" name="student3" value="Present" required></td>
+                <td><input type="radio" name="student3" value="Absent"></td>
+            </tr>
+            <!-- Add more students as needed -->
+        </tbody>
+    </table>
+
+    <button type="submit" class="submit-btn">Submit Attendance</button>
+</form>
+
+<script>
+    // Simple JS handler to simulate form submission
+    document.getElementById("attendanceForm").addEventListener("submit", function(event) {
+        event.preventDefault(); // Prevent actual form submission
+
+        alert("Attendance has been submitted successfully!");
+        // Here, you can add code to send data to a backend server using fetch/AJAX
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Notifications</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f9fc;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #4CAF50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    .notification {
+      background-color: #fff;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      border-left: 5px solid #4CAF50;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.3s;
+      position: relative;
+    }
+
+    .notification.unread {
+      background-color: #e8f5e9;
+    }
+
+    .notification h4 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .notification p {
+      margin: 0;
+      color: #555;
+    }
+
+    .notification .date {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .notification .mark-read {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+      font-size: 13px;
+      color: #4CAF50;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .no-notifications {
+      text-align: center;
+      color: #777;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Notifications</h1>
+</header>
+
+<div class="container">
+  <h2>Recent Alerts & Messages</h2>
+
+  <div class="notification unread">
+    <h4>New Attendance Policy</h4>
+    <p>Please note that starting next week, attendance must be marked before 9:30 AM.</p>
+    <span class="date">Sep 9, 2025</span>
+    <span class="mark-read" onclick="markAsRead(this)">Mark as read</span>
+  </div>
+
+  <div class="notification unread">
+    <h4>System Maintenance</h4>
+    <p>The attendance system will be under maintenance this Saturday from 12 AM to 4 AM.</p>
+    <span class="date">Sep 8, 2025</span>
+    <span class="mark-read" onclick="markAsRead(this)">Mark as read</span>
+  </div>
+
+  <div class="notification">
+    <h4>Welcome to the New Portal!</h4>
+    <p>We’ve launched a new attendance dashboard. Explore and let us know your feedback.</p>
+    <span class="date">Sep 5, 2025</span>
+  </div>
+
+  <!-- You can add more notifications here -->
+
+</div>
+
+<script>
+  function markAsRead(element) {
+    const notification = element.closest(".notification");
+    notification.classList.remove("unread");
+    element.remove(); // remove 'Mark as read' text
+  }
+</script>
+
+</body>
+</html>

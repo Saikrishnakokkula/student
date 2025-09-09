@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Attendance Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f3;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #4CAF50;
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tabs button {
+      padding: 10px 20px;
+      margin: 0 5px;
+      border: none;
+      background-color: #ccc;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .tabs button.active {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    .submit-btn, .clear-btn {
+      display: block;
+      margin: 20px auto 0;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .clear-btn {
+      background-color: #e53935;
+    }
+
+    .submit-btn:hover,
+    .clear-btn:hover {
+      opacity: 0.9;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Student Attendance Tracker</h1>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('mark')">Mark Attendance</button>
+    <button class="tab-btn" onclick="showTab('report')">View Report</button>
+  </div>
+
+  <!-- Attendance Marking Tab -->
+  <div id="mark" class="tab-content active">
+    <h2>Mark Attendance</h2>
+    <form id="attendanceForm">
+      <table>
+        <thead>
+          <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Present</th>
+            <th>Absent</th>
+          </tr>
+        </thead>
+        <tbody id="studentTable">
+          <!-- Student rows will be inserted here -->
+        </tbody>
+      </table>
+      <button type="submit" class="submit-btn">Submit Attendance</button>
+    </form>
+  </div>
+
+  <!-- Attendance Report Tab -->
+  <div id="report" class="tab-content">
+    <h2>Attendance Report</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Roll No</th>
+          <th>Name</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="reportTable">
+        <!-- Report data will appear here -->
+      </tbody>
+    </table>
+    <button class="clear-btn" onclick="clearReport()">Clear All Records</button>
+  </div>
+</div>
+
+<script>
+  // Sample student data
+  const students = [
+    { id: "student1", name: "Alice Johnson", roll: 1 },
+    { id: "student2", name: "Bob Smith", roll: 2 },
+    { id: "student3", name: "Charlie Brown", roll: 3 }
+  ];
+
+  // Populate student table for marking
+  const studentTable = document.getElementById("studentTable");
+  students.forEach(student => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${student.roll}</td>
+      <td>${student.name}</td>
+      <td><input type="radio" name="${student.id}" value="Present" required></td>
+      <td><input type="radio" name="${student.id}" value="Absent"></td>
+    `;
+    studentTable.appendChild(row);
+  });
+
+  // Handle attendance form submission
+  document.getElementById("attendanceForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const attendanceData = [];
+
+    students.forEach(student => {
+      const status = document.querySelector(`input[name="${student.id}"]:checked`);
+      if (status) {
+        attendanceData.push({
+          roll: student.roll,
+          name: student.name,
+          status: status.value,
+          date: new Date().toLocaleDateString()
+        });
+      }
+    });
+
+    let existing = JSON.parse(localStorage.getItem("attendanceRecords")) || [];
+    existing = existing.concat(attendanceData);
+    localStorage.setItem("attendanceRecords", JSON.stringify(existing));
+
+    alert("Attendance submitted successfully!");
+    document.getElementById("attendanceForm").reset();
+    loadReport(); // Refresh report
+    showTab('report'); // Switch to report tab
+  });
+
+  // Load attendance report
+  function loadReport() {
+    const records = JSON.parse(localStorage.getItem("attendanceRecords")) || [];
+    const reportTable = document.getElementById("reportTable");
+    reportTable.innerHTML = "";
+
+    if (records.length === 0) {
+      reportTable.innerHTML = `<tr><td colspan="4">No records found.</td></tr>`;
+      return;
+    }
+
+    records.forEach(record => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${record.date}</td>
+        <td>${record.roll}</td>
+        <td>${record.name}</td>
+        <td>${record.status}</td>
+      `;
+      reportTable.appendChild(row);
+    });
+  }
+
+  // Tab switching function
+  function showTab(tabId) {
+    document.querySelectorAll(".tab-content").forEach(tab => {
+      tab.classList.remove("active");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    document.getElementById(tabId).classList.add("active");
+    event.target.classList.add("active");
+
+    if (tabId === 'report') {
+      loadReport();
+    }
+  }
+
+  // Clear localStorage and refresh report
+  function clearReport() {
+    if (confirm("Are you sure you want to delete all attendance records?")) {
+      localStorage.removeItem("attendanceRecords");
+      loadReport();
+    }
+  }
+
+  // Load report on page load
+  window.onload = loadReport;
+</script>
+
+</body>
+</html>
